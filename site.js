@@ -71,16 +71,38 @@ const crm = document.querySelector('#crm');
 const feedback = document.querySelector('#feedback');
 const phone = crm.elements.telefone;
 phone.addEventListener('input', () => phone.setCustomValidity(''));
-crm.addEventListener('submit', event => {
+crm.addEventListener('submit', async event => {
   event.preventDefault();
-  const digits = phone.value.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+  const data = new FormData(crm);
+  const digits = String(data.get('telefone')).replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
   if (!/^\d{10,11}$/.test(digits)) {
-    phone.setCustomValidity('Informe um telefone com DDD.');
+    phone.setCustomValidity('Informe o telefone com DDD.');
     phone.reportValidity();
     return;
   }
-  feedback.textContent = 'Simulação concluída. Nenhum dado foi enviado.';
-  crm.reset();
+  const button = crm.querySelector('button[type="submit"]');
+  if (button.disabled) return;
+  button.disabled = true;
+  feedback.textContent = 'Enviando…';
+  try {
+    const response = await fetch('https://ayfgfqdtqyrdhnafqgkh.supabase.co/rest/v1/l5_applications', {
+      method: 'POST',
+      headers: { apikey: 'sb_publishable_hvJL2DD4lxGGEJp20Myr0g_cHBGm-_m', 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        student_name: String(data.get('aluno')).trim(),
+        guardian_name: String(data.get('responsavel')).trim(),
+        guardian_phone: '+55' + digits,
+        category: String(data.get('categoria')).trim(),
+      }),
+    });
+    if (!response.ok) throw new Error();
+    crm.reset();
+    feedback.textContent = 'Pré-inscrição enviada. A equipe da L5 entrará em contato.';
+  } catch {
+    feedback.textContent = 'Não foi possível enviar agora. Confira os dados e tente novamente.';
+  } finally {
+    button.disabled = false;
+  }
 });
 crm.addEventListener('input', () => { feedback.textContent = ''; });
 
