@@ -6,12 +6,25 @@
 <meta name="description" content="Escola de Futebol L5, no Montese e na Parangaba. Conheça as categorias do Futbaby ao Sub-15 e solicite uma aula experimental.">
 <title>Escola de Futebol L5</title>
 <link rel="icon" href="img/escudo.webp">
-<link rel="stylesheet" href="style.css">
+<style>
+html.showing-intro { overflow: hidden; background: #100d0e; }
+html:not(.showing-intro) .site-intro { display: none; }
+html.showing-intro .site-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #100d0e; }
+html.showing-intro .site-intro.intro-leaving { background: transparent; }
+.intro-logo { width: 96px; height: 96px; border-radius: 50%; }
+.intro-track { position: absolute; top: calc(50% + 70px); width: min(44vw, 168px); height: 4px; border-radius: 999px; overflow: hidden; background: #ffffff29; }
+.intro-progress { height: 100%; background: #ed2437; }
+</style>
+<script>
+document.documentElement.classList.add('showing-intro');
+window.setTimeout(() => document.documentElement.classList.remove('showing-intro'), 5000);
+</script>
+<link rel="stylesheet" href="style.css?v=intro-2">
 <script src="site.js?v=conteudo-1" defer></script>
-<script src="intro.js" defer></script>
+<script src="intro.js?v=2" defer></script>
 </head>
 <body>
-<div class="site-intro" hidden aria-hidden="true">
+<div class="site-intro" aria-hidden="true">
   <img class="intro-logo" src="img/escudo-4k.webp" alt="" width="96" height="96">
   <div class="intro-track"><div class="intro-progress"></div></div>
 </div>
