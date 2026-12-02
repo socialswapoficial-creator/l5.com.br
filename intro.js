@@ -1,13 +1,12 @@
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!document.documentElement.classList.contains('showing-intro')) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const intro = document.querySelector('.site-intro');
   const logo = intro.querySelector('.intro-logo');
   const headerLogo = document.querySelector('header .brand img');
   const cover = document.querySelector('.hero-cover');
   const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
-  intro.hidden = false;
-  document.documentElement.classList.add('showing-intro');
 
   async function reveal() {
     try {
@@ -15,6 +14,7 @@
         wait(1400),
         Promise.race([cover.decode().catch(() => {}), wait(2400)]),
       ]);
+      if (!document.documentElement.classList.contains('showing-intro') || reduced) return;
       intro.classList.add('intro-ready');
       await wait(180);
 
